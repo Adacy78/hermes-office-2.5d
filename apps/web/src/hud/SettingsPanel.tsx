@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { agentColor, useOffice, type Quality } from '../state/store';
 import { voice } from '../voice/speech';
 import { bridge } from '../net/bridge';
+import { logout, SESSION_LOST } from '../net/auth';
 import { IconClose } from './icons';
 
 const TABS = ['Connexion', 'Agents', 'Voix', 'Graphismes', 'Contrôles', 'Offre'] as const;
@@ -60,6 +61,8 @@ function ConnectionTab() {
           {c.status === 'online' && c.mode === 'live' && `Bridge ${c.bridgeVersion} · local (127.0.0.1)`}
         </small>
       </div>
+      <button className="pill" style={{ alignSelf: 'flex-start', margin: '8px 0' }}
+        onClick={async () => { await logout(); window.dispatchEvent(new Event(SESSION_LOST)); }}>Se déconnecter</button>
       <Row label="Modèle pour les agents Hermes" hint="Vide = modèle par défaut du profil. Choix libre et gratuit (ta clé).">
         <input className="text" value={model} placeholder="ex. anthropic/claude-sonnet-5.5" onChange={(e) => update({ modelOverride: e.target.value })} />
       </Row>

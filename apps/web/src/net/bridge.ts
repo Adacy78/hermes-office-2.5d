@@ -1,5 +1,6 @@
 // Client WebSocket du Bridge local, avec reconnexion automatique.
 import { useEffect } from 'react';
+import { authStatus, SESSION_LOST } from './auth';
 import { useOffice } from '../state/store';
 import type { HelloMessage, HermesEvent } from '../types';
 
@@ -28,7 +29,18 @@ class BridgeClient {
       for (const p of this.pending.values()) p.reject(new Error('Bridge déconnecté'));
       this.pending.clear();
       useOffice.getState().setConnection({ status: 'offline' });
-      if (!this.stopped) setTimeout(() => this.connect(), Math.min(8000, 800 * 2 ** this.retry++));
+      if (this.stopped) return;
+      authStatus()
+        .then((s) => {
+          if (this.stopped) return;
+          if (!s.authenticated) {
+            this.stopped = true;
+            window.dispatchEvent(new Event(SESSION_LOST));
+            return;
+          }
+          setTimeout(() => this.connect(), Math.min(8000, 800 * 2 ** this.retry++));
+        })
+        .catch(() => setTimeout(() => this.connect(), 3000));
     };
   }
 

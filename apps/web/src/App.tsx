@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { OfficeScene } from './world/OfficeScene';
 import { Hud } from './hud/Hud';
+import { LoginScreen } from './hud/LoginScreen';
 import { useOffice } from './state/store';
 import { useBridgeConnection } from './net/bridge';
+import { authStatus, SESSION_LOST } from './net/auth';
 import { voice } from './voice/speech';
 import { labelPortal } from './world/labelPortal';
 import { loadNavMesh } from './world/navigation';
@@ -12,7 +14,32 @@ import type { MapManifest } from './types';
 
 voice.bindSettings(() => useOffice.getState().settings);
 
+type Gate = 'checking' | 'login' | 'ready';
+
 export default function App() {
+  const [gate, setGate] = useState<Gate>('checking');
+  const [configured, setConfigured] = useState(true);
+
+  useEffect(() => {
+    authStatus()
+      .then((s) => { setConfigured(s.configured); setGate(s.authenticated ? 'ready' : 'login'); })
+      .catch(() => setGate('login'));
+    const lost = () => setGate('login');
+    window.addEventListener(SESSION_LOST, lost);
+    return () => window.removeEventListener(SESSION_LOST, lost);
+  }, []);
+
+  if (gate === 'checking') {
+    return <div className="loading"><div className="loading-title">HERMES <b>OFFICE</b> <i>2.5D</i></div></div>;
+  }
+  if (gate === 'login') {
+    return <LoginScreen configured={configured} onDone={() => setGate('ready')} />;
+  }
+  return <Office />;
+}
+
+/** Le bureau lui-même : n'est monté qu'une fois connecté, ce qui ferme la connexion au Bridge à la déconnexion. */
+function Office() {
   useBridgeConnection();
   const quality = useOffice((s) => s.settings.quality);
 

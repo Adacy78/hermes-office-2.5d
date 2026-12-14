@@ -12,7 +12,8 @@
     "bridge": "uv run --project packages/bridge hermes-office-bridge",
     "bridge:sim": "uv run --project packages/bridge hermes-office-bridge --simulate",
     "plugin:install": "uv run --project packages/bridge hermes-office-bridge --install-plugin",
-    "map:build": "pnpm --filter @hermes-office/assets-pipeline build"
+    "map:build": "pnpm --filter @hermes-office/assets-pipeline build",
+    "set-password": "uv run --project packages/bridge hermes-office-bridge --set-password"
   },
   "packageManager": "pnpm@10.18.3"
 }

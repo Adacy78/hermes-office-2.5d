@@ -19,6 +19,7 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse
 
 from . import PROTOCOL_VERSION, __version__
+from .auth import COOKIE, SESSION_TTL, AuthManager
 from .config import load_connection
 from .hermes import HermesClient, HermesError
 from .plugin_install import hook_token, install_plugin
@@ -49,6 +50,7 @@ class Bridge:
         # Sessions lancées depuis le bureau : le plugin les voit aussi, on écarte ses doublons.
         self._own_sessions: dict[str, float] = {}
         self.hook_token = hook_token(self.conn.home)
+        self.auth = AuthManager(self.conn.home)
 
     # ---------- cycle de vie ----------
     async def start(self) -> None:
@@ -266,10 +268,46 @@ def create_app(**options: Any) -> FastAPI:
             return JSONResponse({"ok": False}, status_code=400)
         return JSONResponse({"ok": True, "shown": isinstance(payload, dict) and await bridge.on_hook(payload)})
 
+    @app.get("/auth/status")
+    async def auth_status(request: Request) -> dict[str, bool]:
+        return {"configured": bridge.auth.configured,
+                "authenticated": bridge.auth.valid(request.cookies.get(COOKIE))}
+
+    @app.post("/auth/login")
+    async def auth_login(request: Request) -> JSONResponse:
+        if not request.headers.get("content-type", "").startswith("application/json"):
+            return JSONResponse({"ok": False, "error": "Requête invalide."}, status_code=415)
+        try:
+            body = await request.json()
+        except ValueError:
+            return JSONResponse({"ok": False, "error": "Requête invalide."}, status_code=400)
+        if not bridge.auth.configured:
+            return JSONResponse({"ok": False, "error": "Aucun compte n’est configuré : lance « pnpm set-password »."},
+                                status_code=503)
+        ip = request.client.host if request.client else "?"
+        token, reason = bridge.auth.login(ip, str(body.get("user", "")), str(body.get("password", "")))
+        if token is None:
+            if reason == "locked":
+                return JSONResponse({"ok": False, "error": "Trop de tentatives. Réessaie dans 5 minutes."}, status_code=429)
+            return JSONResponse({"ok": False, "error": "Identifiant ou mot de passe incorrect."}, status_code=401)
+        response = JSONResponse({"ok": True})
+        response.set_cookie(COOKIE, token, httponly=True, samesite="strict", max_age=SESSION_TTL, path="/")
+        return response
+
+    @app.post("/auth/logout")
+    async def auth_logout(request: Request) -> JSONResponse:
+        bridge.auth.logout(request.cookies.get(COOKIE))
+        response = JSONResponse({"ok": True})
+        response.delete_cookie(COOKIE, path="/")
+        return response
+
     @app.websocket("/ws")
     async def ws_endpoint(ws: WebSocket) -> None:
         if not bridge.origin_allowed(ws.headers.get("origin")):
             await ws.close(code=4403)
+            return
+        if not bridge.auth.valid(ws.cookies.get(COOKIE)):
+            await ws.close(code=4401)
             return
         await ws.accept()
         bridge.clients.add(ws)

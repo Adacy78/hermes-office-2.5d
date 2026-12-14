@@ -63,6 +63,22 @@ say "Installation du bureau (quelques minutes la première fois)"
 pnpm install --frozen-lockfile
 uv sync --project packages/bridge
 
+say "Compte de connexion au bureau"
+export HERMES_HOME="$HHOME"
+GENERATED=""
+if [ ! -s "$HHOME/office/auth.json" ]; then
+  OFFICE_USER="${HERMES_OFFICE_USER:-admin}"
+  if [ -t 0 ]; then
+    echo "Choisis le mot de passe de connexion au bureau (8 caractères minimum)."
+    uv run --project packages/bridge hermes-office-bridge --set-password --user "$OFFICE_USER"
+  else
+    GENERATED="$(od -An -N18 -tx1 /dev/urandom | tr -d ' \n' | cut -c1-24)"
+    printf '%s\n' "$GENERATED" | uv run --project packages/bridge hermes-office-bridge --set-password --user "$OFFICE_USER" --stdin
+  fi
+else
+  echo "Compte déjà configuré : mot de passe inchangé (pnpm set-password pour le modifier)."
+fi
+
 say "Installation du plugin Hermes"
 uv run --project packages/bridge hermes-office-bridge --install-plugin
 
@@ -118,4 +134,7 @@ else
   say "Terminé"
   echo "Démarre le bureau avec : bash \"$ROOT/start.sh\""
 fi
-printf '\nSur ton ordinateur, ouvre le tunnel :\n\n    %s\n\npuis va sur http://localhost:5173\n' "$PORT_HINT"
+if [ -n "$GENERATED" ]; then
+  printf '\n\033[1;32mMot de passe du bureau (affiché une seule fois, note-le) : %s\033[0m\n' "$GENERATED"
+fi
+printf '\nSur ton ordinateur, ouvre le tunnel :\n\n    %s\n\npuis va sur http://localhost:5173 et connecte-toi (identifiant admin par défaut).\n' "$PORT_HINT"

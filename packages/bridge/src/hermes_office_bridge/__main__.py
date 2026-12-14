@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import getpass
 import logging
+import sys
 
 import uvicorn
 
 from . import __version__
+from .auth import AuthManager
 from .config import load_connection
 from .plugin_install import install_all
 from .server import create_app
@@ -24,7 +27,27 @@ def main() -> None:
     parser.add_argument("--allow-origin", action="append", default=[], help="Origine web supplémentaire autorisée")
     parser.add_argument("--install-plugin", action="store_true",
                         help="Installe le plugin Hermes (activité des autres canaux) puis quitte")
+    parser.add_argument("--set-password", action="store_true",
+                        help="Crée ou remplace le compte de connexion au bureau, puis quitte")
+    parser.add_argument("--user", default="admin", help="Identifiant du compte (défaut : admin)")
+    parser.add_argument("--stdin", action="store_true", help="Lit le mot de passe sur l'entrée standard")
     args = parser.parse_args()
+    if args.set_password:
+        auth = AuthManager(load_connection(args.hermes_url).home)
+        if args.stdin:
+            password = sys.stdin.readline().rstrip("\r\n")
+        else:
+            password = getpass.getpass("Mot de passe du bureau : ")
+            if password != getpass.getpass("Répète le mot de passe : "):
+                print("Les deux saisies ne correspondent pas.")
+                sys.exit(1)
+        try:
+            auth.set_credentials(args.user, password)
+        except ValueError as exc:
+            print(exc)
+            sys.exit(1)
+        print(f"Compte « {args.user} » enregistré. Connecte-toi avec ce mot de passe.")
+        return
     if args.install_plugin:
         for agent, result in asyncio.run(install_all(load_connection(args.hermes_url).home)):
             print(f"{agent} : {result}")
@@ -36,6 +59,8 @@ def main() -> None:
     conn = load_connection(args.hermes_url)
     log = logging.getLogger("hermes_office_bridge")
     log.info("Hermes Office Bridge %s — HERMES_HOME=%s", __version__, conn.home)
+    if not AuthManager(conn.home).configured:
+        log.warning("Aucun compte de connexion : lance « pnpm set-password » avant de te connecter.")
     if not args.simulate:
         if not conn.enabled or not conn.api_key:
             log.warning("API server Hermes non activée (API_SERVER_ENABLED/API_SERVER_KEY absents de .env).")
