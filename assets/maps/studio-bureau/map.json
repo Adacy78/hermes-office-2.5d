@@ -1,0 +1,708 @@
+{
+  "id": "studio-bureau",
+  "name": "Bureau Studio",
+  "version": 1,
+  "generatedAt": "2026-12-14T13:28:52.543Z",
+  "scene": "scene.glb",
+  "unitsPerMeter": 3.2,
+  "tier": "free",
+  "capacity": {
+    "desks": 6,
+    "meeting": 6,
+    "visitor": 2,
+    "lounge": 2
+  },
+  "features": [
+    "meeting_room",
+    "kitchen",
+    "terrace",
+    "printer",
+    "reception"
+  ],
+  "bounds": {
+    "min": [
+      -19,
+      0,
+      -15
+    ],
+    "max": [
+      19.3,
+      7.9,
+      15.4
+    ]
+  },
+  "cameraTarget": [
+    0,
+    0,
+    2
+  ],
+  "zones": [
+    {
+      "id": "sanitaires",
+      "label": "Sanitaires",
+      "rect": [
+        -19,
+        8.8,
+        -11.5,
+        15.4
+      ],
+      "room": "sanitaires"
+    },
+    {
+      "id": "cuisine",
+      "label": "Kitchenette",
+      "rect": [
+        -11.5,
+        8.75,
+        3.5,
+        15.4
+      ],
+      "room": "cuisine"
+    },
+    {
+      "id": "hall",
+      "label": "Hall d’entrée",
+      "rect": [
+        -19,
+        -15,
+        -12.5,
+        -8.6
+      ],
+      "room": "plateau_ouest"
+    },
+    {
+      "id": "accueil",
+      "label": "Accueil",
+      "rect": [
+        -19,
+        -8.6,
+        -12.5,
+        8.8
+      ],
+      "room": "plateau_ouest"
+    },
+    {
+      "id": "open_space",
+      "label": "Open space",
+      "rect": [
+        -12.5,
+        -8.6,
+        0,
+        8.75
+      ],
+      "room": "plateau_ouest"
+    },
+    {
+      "id": "reunion",
+      "label": "Salle de réunion",
+      "rect": [
+        0,
+        -8.6,
+        14.7,
+        2.5
+      ],
+      "room": "salle_est"
+    },
+    {
+      "id": "direction",
+      "label": "Bureau de direction",
+      "rect": [
+        3.5,
+        2.5,
+        14.7,
+        15.4
+      ],
+      "room": "salle_est"
+    },
+    {
+      "id": "circulation",
+      "label": "Circulation",
+      "rect": [
+        0,
+        2.5,
+        3.5,
+        8.75
+      ],
+      "room": "salle_est"
+    },
+    {
+      "id": "terrasse",
+      "label": "Terrasse",
+      "rect": [
+        14.7,
+        -7.5,
+        19.3,
+        13.2
+      ],
+      "room": "terrasse"
+    }
+  ],
+  "seats": [
+    {
+      "id": "ACC-1",
+      "type": "reception",
+      "zone": "accueil",
+      "pos": [
+        -17.22,
+        0,
+        4.76
+      ],
+      "seatHeight": 1.84,
+      "yaw": 1.58,
+      "facing": [
+        1,
+        0
+      ],
+      "screen": {
+        "pos": [
+          -14.92,
+          3.7,
+          4.76
+        ],
+        "yaw": -1.57
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            -17.62,
+            0,
+            7.06
+          ],
+          "yaw": 2.97
+        },
+        {
+          "pos": [
+            -17.62,
+            0,
+            2.46
+          ],
+          "yaw": 0.17
+        }
+      ]
+    },
+    {
+      "id": "VIS-1",
+      "type": "visitor",
+      "zone": "direction",
+      "pos": [
+        6.54,
+        0,
+        8.43
+      ],
+      "seatHeight": 2.06,
+      "yaw": 1.59,
+      "facing": [
+        1,
+        -0.01
+      ]
+    },
+    {
+      "id": "DIR-1",
+      "type": "desk",
+      "zone": "direction",
+      "pos": [
+        10.62,
+        0,
+        9.02
+      ],
+      "seatHeight": 2.06,
+      "yaw": -1.56,
+      "facing": [
+        -1,
+        0.01
+      ],
+      "screen": {
+        "pos": [
+          8.32,
+          3.7,
+          9.04
+        ],
+        "yaw": 1.58
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            11,
+            0,
+            6.72
+          ],
+          "yaw": -0.16
+        },
+        {
+          "pos": [
+            11.04,
+            0,
+            11.32
+          ],
+          "yaw": -2.96
+        }
+      ]
+    },
+    {
+      "id": "VIS-2",
+      "type": "visitor",
+      "zone": "direction",
+      "pos": [
+        6.54,
+        0,
+        11.13
+      ],
+      "seatHeight": 2.06,
+      "yaw": 1.59,
+      "facing": [
+        1,
+        -0.01
+      ]
+    },
+    {
+      "id": "OS-1",
+      "type": "desk",
+      "zone": "open_space",
+      "pos": [
+        -7.41,
+        0,
+        -5.97
+      ],
+      "seatHeight": 1.84,
+      "yaw": -1.56,
+      "facing": [
+        -1,
+        0.01
+      ],
+      "screen": {
+        "pos": [
+          -9.71,
+          3.7,
+          -5.95
+        ],
+        "yaw": 1.58
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            -6.99,
+            0,
+            -3.67
+          ],
+          "yaw": -2.96
+        }
+      ]
+    },
+    {
+      "id": "OS-2",
+      "type": "desk",
+      "zone": "open_space",
+      "pos": [
+        -4.28,
+        0,
+        -5.92
+      ],
+      "seatHeight": 1.84,
+      "yaw": 1.59,
+      "facing": [
+        1,
+        -0.02
+      ],
+      "screen": {
+        "pos": [
+          -1.98,
+          3.7,
+          -5.97
+        ],
+        "yaw": -1.55
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            -4.63,
+            0,
+            -3.61
+          ],
+          "yaw": 2.99
+        }
+      ]
+    },
+    {
+      "id": "OS-3",
+      "type": "desk",
+      "zone": "open_space",
+      "pos": [
+        -7.41,
+        0,
+        -1.61
+      ],
+      "seatHeight": 1.84,
+      "yaw": -1.56,
+      "facing": [
+        -1,
+        0.02
+      ],
+      "screen": {
+        "pos": [
+          -9.71,
+          3.7,
+          -1.56
+        ],
+        "yaw": 1.59
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            -6.96,
+            0,
+            0.68
+          ],
+          "yaw": -2.95
+        }
+      ]
+    },
+    {
+      "id": "OS-4",
+      "type": "desk",
+      "zone": "open_space",
+      "pos": [
+        -4.28,
+        0,
+        -1.55
+      ],
+      "seatHeight": 1.84,
+      "yaw": 1.59,
+      "facing": [
+        1,
+        -0.02
+      ],
+      "screen": {
+        "pos": [
+          -1.98,
+          3.7,
+          -1.6
+        ],
+        "yaw": -1.55
+      },
+      "secretarySlots": [
+        {
+          "pos": [
+            -4.63,
+            0,
+            0.76
+          ],
+          "yaw": 2.99
+        }
+      ]
+    },
+    {
+      "id": "REU-1",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        5.82,
+        0,
+        -5.07
+      ],
+      "seatHeight": 1.84,
+      "yaw": 0.01,
+      "facing": [
+        0.01,
+        1
+      ]
+    },
+    {
+      "id": "REU-2",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        8.58,
+        0,
+        -5.06
+      ],
+      "seatHeight": 1.84,
+      "yaw": 0.01,
+      "facing": [
+        0.01,
+        1
+      ]
+    },
+    {
+      "id": "REU-3",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        11.96,
+        0,
+        -2.76
+      ],
+      "seatHeight": 1.84,
+      "yaw": -1.55,
+      "facing": [
+        -1,
+        0.02
+      ]
+    },
+    {
+      "id": "REU-4",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        2.79,
+        0,
+        -2.76
+      ],
+      "seatHeight": 1.84,
+      "yaw": 1.58,
+      "facing": [
+        1,
+        -0.01
+      ]
+    },
+    {
+      "id": "REU-5",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        5.76,
+        0,
+        -0.37
+      ],
+      "seatHeight": 1.84,
+      "yaw": -3.13,
+      "facing": [
+        -0.01,
+        -1
+      ]
+    },
+    {
+      "id": "REU-6",
+      "type": "meeting",
+      "zone": "reunion",
+      "pos": [
+        8.52,
+        0,
+        -0.36
+      ],
+      "seatHeight": 1.84,
+      "yaw": -3.13,
+      "facing": [
+        -0.01,
+        -1
+      ]
+    },
+    {
+      "id": "TER-1",
+      "type": "lounge",
+      "zone": "terrasse",
+      "pos": [
+        16.53,
+        0,
+        -4.79
+      ],
+      "seatHeight": 1.76,
+      "yaw": 1.57,
+      "facing": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "TER-2",
+      "type": "lounge",
+      "zone": "terrasse",
+      "pos": [
+        16.38,
+        0,
+        -1.83
+      ],
+      "seatHeight": 1.76,
+      "yaw": 1.57,
+      "facing": [
+        1,
+        0
+      ]
+    }
+  ],
+  "interactables": [
+    {
+      "id": "coffee",
+      "type": "coffee_machine",
+      "label": "Machine à café",
+      "pos": [
+        -10.35,
+        3.2,
+        10.56
+      ],
+      "stand": [
+        -10.35,
+        12
+      ],
+      "slots": 2
+    },
+    {
+      "id": "printer",
+      "type": "printer",
+      "label": "Imprimante",
+      "pos": [
+        12.15,
+        2.8,
+        12.3
+      ],
+      "stand": [
+        10.4,
+        12.6
+      ],
+      "slots": 1
+    },
+    {
+      "id": "reception_desk",
+      "type": "reception",
+      "label": "Comptoir d’accueil",
+      "pos": [
+        -15.55,
+        3,
+        4.53
+      ],
+      "stand": [
+        -13.6,
+        4.5
+      ],
+      "slots": 1
+    },
+    {
+      "id": "entrance",
+      "type": "door",
+      "label": "Entrée",
+      "pos": [
+        -17.4,
+        3.9,
+        -13.2
+      ],
+      "stand": [
+        -15.8,
+        -11.5
+      ],
+      "slots": 3
+    },
+    {
+      "id": "restroom",
+      "type": "restroom",
+      "label": "Sanitaires",
+      "pos": [
+        -17,
+        2,
+        13
+      ],
+      "stand": [
+        -14.5,
+        10.5
+      ],
+      "slots": 1
+    }
+  ],
+  "holoSlots": [
+    {
+      "id": "HOLO_kanban",
+      "label": "Tableau Kanban",
+      "pos": [
+        -5.85,
+        4.3,
+        -8.4
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "size": [
+        4.2,
+        2.6
+      ],
+      "default": "kanban"
+    },
+    {
+      "id": "HOLO_meeting",
+      "label": "Écran de réunion",
+      "pos": [
+        7.2,
+        4.4,
+        -8.4
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "size": [
+        6.4,
+        3.4
+      ],
+      "default": "activity"
+    },
+    {
+      "id": "HOLO_whiteboard",
+      "label": "Tableau blanc",
+      "pos": [
+        0.15,
+        4,
+        -5.5
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "size": [
+        3.6,
+        2.4
+      ],
+      "default": "whiteboard"
+    },
+    {
+      "id": "HOLO_clock",
+      "label": "Horloge et cron",
+      "pos": [
+        12.6,
+        6.3,
+        -8.4
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "size": [
+        1.6,
+        1.6
+      ],
+      "default": "clock"
+    }
+  ],
+  "spawn": {
+    "user": {
+      "pos": [
+        -15.8,
+        0,
+        -10.5
+      ],
+      "yaw": 0
+    },
+    "door": [
+      -16.5,
+      0,
+      -12.5
+    ]
+  },
+  "passages": [
+    {
+      "id": "porte-cuisine",
+      "label": "Porte de la kitchenette",
+      "from": [
+        -6.4,
+        0,
+        7.4
+      ],
+      "to": [
+        -5.9,
+        0,
+        10.9
+      ]
+    }
+  ]
+}

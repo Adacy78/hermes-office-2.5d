@@ -1,0 +1,21 @@
+[project]
+name = "hermes-office-bridge"
+version = "0.0.1"
+description = "Compagnon local de Hermes Office 2.5D : relie le bureau 3D à Hermes Agent"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "httpx>=0.27",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+hermes-office-bridge = "hermes_office_bridge.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hermes_office_bridge"]

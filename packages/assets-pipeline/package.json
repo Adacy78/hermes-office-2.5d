@@ -1,0 +1,17 @@
+{
+  "name": "@hermes-office/assets-pipeline",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "analyze": "node analyze-map.mjs ../../assets/maps/studio-bureau/scene.glb ../../assets/maps/studio-bureau/map.json ./maps/studio-bureau.config.mjs",
+    "navmesh": "node build-navmesh.mjs ../../assets/maps/studio-bureau/scene.glb ../../assets/maps/studio-bureau/map.json ../../assets/maps/studio-bureau/navmesh.bin",
+    "build": "pnpm run analyze && pnpm run navmesh"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "draco3dgltf": "^1.5.7",
+    "recast-navigation": "^0.44.0"
+  }
+}
